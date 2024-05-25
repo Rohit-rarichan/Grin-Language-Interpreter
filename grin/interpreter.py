@@ -25,8 +25,7 @@ class GrinInterpreter:
                     e = token.kind()
                 self.tokens.append(line)
         except GrinParseError as e:
-            error = GrinParsingError(e)
-            error.print_message()
+            print(e)
             self.running = False
         except GrinLexError as e:
             print(str(e))
@@ -52,7 +51,7 @@ class GrinInterpreter:
             self.variables[variable1] = 0
             self.variables[variable2] = 0
     def print_variable(self, variable: str) -> None:
-        '''prints variable to console'''
+        '''prints variable'''
         if variable in self.variables:
             print(self.variables[variable])
         else:
@@ -60,16 +59,16 @@ class GrinInterpreter:
             print(self.variables[variable])
 
     def print_literal(self, literal: 'literal') -> None:
-        '''prints literal to console'''
+        '''prints literal '''
         print(literal)
 
     def read_input(self) -> str:
-        '''reads input from console'''
+        '''reads input '''
         inp = input()
         return inp
 
     def operation_on_variables(self, left: str, right, type: GrinTokenCategory, operation: str) -> None:
-        '''adds  right value to left variable'''
+        '''adds right value to left variable'''
         valid_operation = True
         if left in self.variables:
             left_value =  self.variables[left]
@@ -110,7 +109,7 @@ class GrinInterpreter:
                 self.running = False
 
     def goto_label(self, var: 'variable') -> None:
-        '''gos to line specificied by that label'''
+        '''goes to line with the label'''
         i = 0
         label_found = False
         for tokens in self.tokens:
@@ -124,7 +123,7 @@ class GrinInterpreter:
             self.running = False
 
     def goto_variable(self, variable: 'variable') -> None:
-        '''gos to line specificied by that variable'''
+        '''goes to line with that variable'''
         if variable in self.variables:
             if type(self.variables[variable]) == int:
                 line_num = self.variables[variable]
@@ -139,7 +138,7 @@ class GrinInterpreter:
             print("Invalid GOTO command.")
             self.running = False
     def goto_line(self, line_num: int) -> None:
-        '''gos to line specificied by that line number'''
+        '''goes to line with that line number'''
         if self.current_line+line_num <= 0 or self.current_line+line_num >= len(self.lines) or line_num ==0:
             print("Invalid line number.")
             self.running = False
@@ -147,7 +146,7 @@ class GrinInterpreter:
             self.current_line = self.current_line + line_num
 
     def go_sub(self):
-        '''gos to submethod specificied by that line number'''
+        '''goes to method with that line number'''
         from grin.run_method import run_method
         while len(self.sublist) > 0:
             run_method(self)

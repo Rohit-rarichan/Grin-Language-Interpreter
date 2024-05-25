@@ -11,11 +11,22 @@
 # the 'grin' package, isolated in a way that allows you to unit test them.
 
 import grin
+from grin.run_interpreter import *
+from grin.interpreter import GrinInterpreter
 
 
 def main() -> None:
-    pass
-
+    lines = []
+    while True:
+        line = input().strip()
+        lines.append(line)
+        if line == '.':
+             break
+    try:
+        interpreter = GrinInterpreter(lines)
+        run_interpreter(interpreter)
+    except:
+         print("Runtime error occurred.")
 
 if __name__ == '__main__':
     main()
